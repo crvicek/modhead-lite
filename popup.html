@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">M</span>
+      <span class="title">ModHeader Lite</span>
+    </div>
+    <button id="pauseBtn" class="btn btn-ghost" title="Pause / resume all modifications"></button>
+  </header>
+
+  <section class="profile-bar">
+    <select id="profileSelect" title="Active profile"></select>
+    <button id="addProfileBtn" class="btn btn-icon" title="New profile">+</button>
+    <button id="deleteProfileBtn" class="btn btn-icon" title="Delete profile">&#128465;</button>
+    <span class="spacer"></span>
+    <button id="importBtn" class="btn">Import</button>
+    <button id="exportBtn" class="btn">Export</button>
+  </section>
+
+  <section class="section">
+    <input id="profileTitle" class="profile-title" placeholder="Profile name" />
+  </section>
+
+  <section class="section">
+    <h2>Request headers</h2>
+    <div id="headerList"></div>
+    <button id="addHeaderBtn" class="btn btn-add">+ Add header</button>
+    <p class="hint">Leave the value empty to remove the header from requests.</p>
+  </section>
+
+  <section class="section">
+    <h2>URL filters</h2>
+    <div id="filterList"></div>
+    <button id="addFilterBtn" class="btn btn-add">+ Add filter</button>
+    <p class="hint">
+      Regex patterns (e.g. <code>.*\.example\.com.*</code>). With no include filters,
+      headers apply to all URLs. Exclude filters always win.
+    </p>
+  </section>
+
+  <div id="errorBar" class="error-bar hidden"></div>
+
+  <div id="importModal" class="modal hidden">
+    <div class="modal-box">
+      <h2>Import profiles</h2>
+      <p class="hint">Paste exported JSON (ModHeader exports work too) or choose a file.</p>
+      <textarea id="importText" placeholder='[{"title": "Profile", "headers": [...]}]'></textarea>
+      <div class="modal-actions">
+        <input type="file" id="importFile" accept=".json,application/json" />
+        <span class="spacer"></span>
+        <button id="importCancelBtn" class="btn">Cancel</button>
+        <button id="importConfirmBtn" class="btn btn-primary">Import</button>
+      </div>
+      <div id="importError" class="error-text"></div>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

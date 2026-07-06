@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(node --check background.js)",
+      "Bash(node --check popup.js)",
+      "Bash(python3 -m json.tool manifest.json)"
+    ]
+  }
+}
